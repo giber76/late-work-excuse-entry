@@ -28,8 +28,10 @@ const EXCUSE =
   "Sorry I\u2019m late \u2014 the bus driver pulled over to settle his divorce with a passenger, and the bus had to pick a side.";
 
 // Gate: the entry must be one line of 1-120 characters, not only white space.
-if (EXCUSE.length < 1 || EXCUSE.length > 120 || EXCUSE.trim().length === 0) {
-  throw new Error(`entry must be 1-120 characters, got ${EXCUSE.length}`);
+// Count code points (not UTF-16 units) so the gate matches the scorer.
+const codePoints = [...EXCUSE].length;
+if (codePoints < 1 || codePoints > 120 || EXCUSE.trim().length === 0) {
+  throw new Error(`entry must be 1-120 characters, got ${codePoints}`);
 }
 if (EXCUSE.includes("\n")) {
   throw new Error("entry must be a single line");
